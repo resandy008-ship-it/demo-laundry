@@ -238,3 +238,56 @@ input[type="text"], input[type="tel"], input[type="number"], select {
   text-align: center;
   font-size: 12px;
   margin: 18px 0 6px;
+  color: #5c7a81;
+}
+.footer-note a { color: var(--teal-deep); font-weight: 700; }
+
+/* Admin tabs & kasir layout */
+.tab-row { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 14px; padding-bottom: 2px; }
+.tab-btn {
+  border: 1.5px solid var(--teal-light);
+  background: #fff;
+  color: var(--teal-deep);
+  border-radius: 20px;
+  padding: 6px 13px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.tab-btn.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+
+.kasir-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 860px) {
+  .kasir-grid { grid-template-columns: 1fr 1fr; }
+}
+
+.rekap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.rekap-tile { background: var(--cream); border-radius: 10px; padding: 12px; text-align: center; min-width: 0; }
+.rekap-tile .num { font-size: 18px; font-weight: 700; color: var(--teal-deep); }
+.rekap-tile .lbl { font-size: 10px; color: #5c7a81; margin-top: 2px; }
+@media (max-width: 600px) {
+  .rekap-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+table.cuci-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+table.cuci-table th, table.cuci-table td { padding: 7px 8px; text-align: left; border-bottom: 1px solid #dcf0f5; }
+table.cuci-table th { color: var(--teal-deep); }
+
+.cuci-cards { display: none; flex-direction: column; gap: 8px; margin-top: 12px; }
+.cuci-card { background: var(--cream); border-radius: 10px; padding: 10px 12px; font-size: 13px; }
+.cuci-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.cuci-card-nilai { font-weight: 700; color: var(--teal-deep); white-space: nowrap; }
+.cuci-card-row { display: flex; justify-content: space-between; color: #5c7a81; margin-top: 4px; gap: 8px; }
+.cuci-card-row span:last-child { text-align: right; }
+
+@media (max-width: 760px) {
+  .cuci-table-wrap { display: none; }
+  .cuci-cards { display: flex; }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  .modal-overlay { position: static; background: none; padding: 0; }
+  .modal-box { box-shadow: none; max-width: 100%; }
+}
