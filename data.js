@@ -118,3 +118,33 @@ function saveBaru(list) {
 }
 
 function tambahCucian(rec) {
+  const list = loadBaru();
+  list.unshift(rec);
+  saveBaru(list);
+}
+
+function loadCucian() {
+  const overrides = loadOverrides();
+  const seed = seedCucian().map((c) => Object.assign({}, c, { status: overrides[c.kode] || c.status }));
+  return loadBaru().concat(seed);
+}
+
+function setStatusCucian(kode, status) {
+  const baru = loadBaru();
+  const idx = baru.findIndex((c) => c.kode === kode);
+  if (idx >= 0) {
+    baru[idx].status = status;
+    saveBaru(baru);
+    return;
+  }
+  saveOverride(kode, status);
+}
+
+function cariCucian(kode) {
+  const k = kode.trim().toUpperCase();
+  return loadCucian().find((c) => c.kode.toUpperCase() === k);
+}
+
+function kodeNotaBaru() {
+  return "LDY-" + Date.now().toString().slice(-6);
+}
